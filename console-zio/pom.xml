@@ -1,0 +1,9 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion><parent><groupId>example</groupId><artifactId>console-parent</artifactId><version>1.0-SNAPSHOT</version></parent>
+  <artifactId>console-zio</artifactId>
+  <dependencies>
+    <dependency><groupId>example</groupId><artifactId>console</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>dev.zio</groupId><artifactId>zio-interop-cats_2.13</artifactId><version>23.1.0.15</version></dependency>
+    <dependency><groupId>org.typelevel</groupId><artifactId>cats-effect_2.13</artifactId><version>${cats.effect.version}</version></dependency>
+  </dependencies>
+</project>
