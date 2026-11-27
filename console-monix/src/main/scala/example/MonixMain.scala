@@ -12,10 +12,10 @@ object MonixMain {
   }
 
   def main(args: Array[String]): Unit = {
-      (
-        Console.hello[Task] *>
-          Console.async[Task].printLine("hi") *>
-            Console.sync[Task].printLine("yo")
-      ).runSyncUnsafe()
+    (for {
+      _ <- Console.hello[Task]
+      _ <- Console.async[Task].printLine("hello async")
+      _ <- Console.sync[Task].printLine("hello sync")
+    } yield ()).runSyncUnsafe()
   }
 }
