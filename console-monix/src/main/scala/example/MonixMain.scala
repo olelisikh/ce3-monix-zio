@@ -2,6 +2,7 @@ package example
 
 import monix.eval.Task
 import monix.execution.Scheduler.Implicits.global
+import MonixAsync.asyncTask
 import scala.concurrent.Await
 import scala.concurrent.duration.Duration
 
@@ -10,6 +11,11 @@ object MonixMain {
     def printLine(line: String): Task[Unit] = Task.eval(println(line))
   }
 
-  def main(args: Array[String]): Unit =
-    Await.result(Console.hello[Task].runToFuture, Duration.Inf)
+  def main(args: Array[String]): Unit = {
+      (
+        Console.hello[Task] *>
+          Console.async[Task].printLine("hi") *>
+            Console.sync[Task].printLine("yo")
+      ).runSyncUnsafe()
+  }
 }

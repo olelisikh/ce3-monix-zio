@@ -4,5 +4,7 @@
   <dependencies>
     <dependency><groupId>example</groupId><artifactId>console</artifactId><version>${project.version}</version></dependency>
     <dependency><groupId>io.monix</groupId><artifactId>monix-eval_2.13</artifactId><version>3.5.2</version></dependency>
+    <dependency><groupId>org.typelevel</groupId><artifactId>scalac-compat-annotation_2.13</artifactId><version>0.1.4</version><scope>provided</scope></dependency>
+    <dependency><groupId>junit</groupId><artifactId>junit</artifactId><version>4.13.2</version><scope>test</scope></dependency>
   </dependencies>
 </project>
